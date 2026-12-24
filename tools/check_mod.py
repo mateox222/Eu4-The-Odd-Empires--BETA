@@ -29,6 +29,12 @@ def files(*dirs):
                 yield full, os.path.relpath(full, ROOT).replace(os.sep, "/")
 
 
+def is_blank(full):
+    """Pusty plik tylko wygasza plik vanilli o tej samej nazwie."""
+    with open(full, "rb") as fh:
+        return not code_only(fh.read().decode("cp1252", "replace")).strip()
+
+
 def code_only(text):
     """Tekst bez komentarzy (# w cudzyslowie to nie komentarz)."""
     return TOKEN.sub(lambda m: "" if m[0][0] == "#" else m[0], text)
@@ -96,9 +102,9 @@ if clash:
     warnings.append(f"lokalizacja: {clash} kluczy ma kilka roznych tekstow")
 
 provinces = collections.defaultdict(list)
-for _, rel in files("history/provinces"):
+for full, rel in files("history/provinces"):
     m = re.match(r"\d+", os.path.basename(rel))
-    if m:
+    if m and not is_blank(full):
         provinces[int(m[0])].append(os.path.basename(rel))
 for ident, names in sorted(provinces.items()):
     if len(names) > 1:
@@ -109,7 +115,9 @@ for full, rel in files("common/country_tags"):
     with open(full, encoding="cp1252") as fh:
         tags |= set(re.findall(r"^\s*(\w{3})\s*=", code_only(fh.read()), re.M))
 history = collections.defaultdict(list)
-for _, rel in files("history/countries"):
+for full, rel in files("history/countries"):
+    if is_blank(full):
+        continue
     history[os.path.basename(rel)[:3]].append(os.path.basename(rel))
 for tag, names in sorted(history.items()):
     if tag not in tags:
