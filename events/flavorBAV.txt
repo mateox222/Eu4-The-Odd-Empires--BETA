@@ -925,6 +925,16 @@ country_event = {
 
 	trigger = {
 		has_country_modifier = bav_religious_mandate_mod
+		all_owned_province = {
+			OR = {
+				religion = root
+				NOT = { religion_group = root }
+			}
+		}
+		had_global_flag = {
+			flag = reformation_started
+			days = 18250
+		}
 		OR = {
 			current_age = age_of_absolutism
 			NOT = {
@@ -935,16 +945,6 @@ country_event = {
 					}
 				}
 			}
-		}
-		all_owned_province = {
-			OR = {
-				religion = root
-				NOT = { religion_group = root }
-			}
-		}
-		had_global_flag = {
-			flag = reformation_started
-			days = 18250
 		}
 	}
 	

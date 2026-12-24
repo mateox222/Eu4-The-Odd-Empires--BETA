@@ -342,14 +342,14 @@ country_event = {
 		has_dlc = "Art of War"
 		tag = SCO
 		is_at_war = no
-		any_known_country = {
-			is_in_league_war = yes
-		}
 		manpower_percentage = 0.2
 		NOT = {
 			any_known_country = {
 				has_country_modifier = scottish_mercenaries
 			}
+		}
+		any_known_country = {
+			is_in_league_war = yes
 		}
 	}
 
@@ -829,6 +829,13 @@ country_event = {
 	trigger = {
 		has_dlc = "Art of War"
 		manpower = 4
+		OR = {
+			is_month = 10
+			AND = {
+				is_month = 0
+				NOT = { is_month = 3 }
+			}
+		}
 		any_known_country = {
 			war_with = ROOT
 			any_owned_province = {
@@ -838,13 +845,6 @@ country_event = {
 					has_winter = normal_winter
 					has_winter = severe_winter
 				}
-			}
-		}
-		OR = {
-			is_month = 10
-			AND = {
-				is_month = 0
-				NOT = { is_month = 3 }
 			}
 		}
 	}
@@ -2127,9 +2127,6 @@ country_event = {
 		is_at_war = yes
 		num_of_cities = 6
 		NOT = { num_of_cities = 40 }
-		any_known_country = {
-			offensive_war_with = ROOT
-		}
 		any_owned_province = {
 			fort_level = 1
 			any_neighbor_province = {
@@ -2143,6 +2140,9 @@ country_event = {
 			any_neighbor_province = {
 				NOT = { controlled_by = ROOT }
 			}
+		}
+		any_known_country = {
+			offensive_war_with = ROOT
 		}
 	}
 
@@ -2270,11 +2270,11 @@ country_event = {
 				}
 			}
 		}
+		NOT = { has_country_modifier = in_league_for_faith }
+		NOT = { has_country_modifier = in_league_for_land }
 		any_known_country = {
 			is_league_leader = yes
 		}
-		NOT = { has_country_modifier = in_league_for_faith }
-		NOT = { has_country_modifier = in_league_for_land }
 	}
 
 	mean_time_to_happen = {

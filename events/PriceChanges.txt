@@ -179,13 +179,13 @@ country_event = {
 		is_religion_enabled = protestant
 		is_papal_controller = yes
 		
+		NOT = { has_global_flag = protestant_fish_happened }
 		calc_true_if = {
 			all_country = {
 				religion = protestant
 			}
 			amount = 5
 		}
-		NOT = { has_global_flag = protestant_fish_happened }
 	}
 	
 	mean_time_to_happen = {
@@ -1123,12 +1123,12 @@ country_event = {
 		capital_scope = { continent = europe }
 		religion_group = christian
 		spices = 3
+		NOT = { has_global_flag = decline_of_spices_happened }
 		any_known_country = {
 			capital_scope = { continent = europe }
 			religion_group = christian
 			spices = 3
 		}
-		NOT = { has_global_flag = decline_of_spices_happened }
 	}
 	mean_time_to_happen = {
 		months = 60

@@ -3169,10 +3169,6 @@ country_event = {
 	picture = QUEEN_AT_COUNCIL_TABLE_eventPicture
 
 	trigger = {
-		any_country = { 
-			war_with = ROOT 
-			NOT = { has_adopted_cult = norse_cult }
-		}
 		has_dlc = "Rights of Man"
 		has_adopted_cult = norse_cult
 
@@ -3181,6 +3177,10 @@ country_event = {
 		NOT = { has_country_modifier = greed_of_freyja }
 		NOT = { has_country_modifier = beloved_diplomats }
 		NOT = { has_country_modifier = scorned_diplomats }
+		any_country = { 
+			war_with = ROOT 
+			NOT = { has_adopted_cult = norse_cult }
+		}
 	}
 
 	mean_time_to_happen = {

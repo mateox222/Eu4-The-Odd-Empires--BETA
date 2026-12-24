@@ -70,11 +70,11 @@ country_event = {
 		NOT = { has_global_flag = japan_is_closed }
 		has_reform = daimyo
 		has_global_flag = japan_has_encountered_the_west
+		NOT = { has_country_flag = jap_christian_pater_flag }
 		any_known_country = {
 			technology_group = western
 			religion_group = christian
 		}
-		NOT = { has_country_flag = jap_christian_pater_flag }
 	}
 	
 	mean_time_to_happen = {
@@ -519,10 +519,10 @@ country_event = {
 		has_reform = daimyo
 		has_global_flag = japan_has_encountered_the_west
 		NOT = { has_global_flag = japan_is_closed }
+		NOT = { has_country_modifier = a_batch_of_western_muskets }
 		any_known_country = {
 			technology_group = western
 		}
-		NOT = { has_country_modifier = a_batch_of_western_muskets }
 	}
 	
 	mean_time_to_happen = {
@@ -1122,10 +1122,10 @@ country_event = {
 	trigger = {
 		has_reform = daimyo
 		NOT = { legitimacy = 60 }
+		NOT = { has_country_modifier = jap_unruly_daimyo_timer }
 		any_known_country = {
 			vassal_of = ROOT
 		}
-		NOT = { has_country_modifier = jap_unruly_daimyo_timer }
 	}
 	
 	immediate = {
@@ -1247,12 +1247,12 @@ country_event = {
 	trigger = {
 		has_reform = daimyo
 		has_global_flag = japan_has_encountered_the_west
+		NOT = { has_global_flag = japan_is_closed }
+		NOT = { has_country_modifier = jap_rangaku_timer }
 		any_known_country = {
 			technology_group = western
 			religion_group = christian
 		}
-		NOT = { has_global_flag = japan_is_closed }
-		NOT = { has_country_modifier = jap_rangaku_timer }
 	}
 	
 	immediate = {

@@ -1570,6 +1570,8 @@ country_event = {
 	picture = DIPLOMACY_eventPicture
 
 	trigger = {
+		government = monarchy
+		is_lesser_in_union = no
 		any_known_country = {
 			has_country_modifier = sought_after_bachelor
 			is_lesser_in_union = no
@@ -1577,8 +1579,6 @@ country_event = {
 			religion_group = ROOT
 			NOT = { marriage_with = ROOT }
 		}
-		government = monarchy
-		is_lesser_in_union = no
 	}
 
 	mean_time_to_happen = {
@@ -1702,12 +1702,12 @@ country_event = {
 		has_heir = yes
 		is_heir_leader = yes
 		heir_age = 20
-		any_known_country = {
-			truce_with = ROOT
-		}
 		is_at_war = no
 		is_lesser_in_union = no
 		war_exhaustion = 12
+		any_known_country = {
+			truce_with = ROOT
+		}
 	}
 
 	mean_time_to_happen = {

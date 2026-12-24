@@ -1401,17 +1401,17 @@ country_event = {
 			tag = JAP
 			has_reform = shogunate
 		}
+		OR = {
+			current_age = age_of_absolutism
+			current_age = age_of_revolutions
+			current_age = age_of_industrialization
+		}
 		any_known_country = {
 			vassal_of = ROOT
 			has_reform = daimyo
 			NOT = {
 				has_country_modifier = jap_buke_shohatto
 			}
-		}
-		OR = {
-			current_age = age_of_absolutism
-			current_age = age_of_revolutions
-			current_age = age_of_industrialization
 		}
 	}
 	
@@ -2048,19 +2048,19 @@ country_event = {
 			has_reform = shogunate
 			tag = JAP
 		}
-		any_known_country = {
-			vassal_of = ROOT
-			culture_group = japanese_g
-			NOT = {
-				has_country_modifier = sankin_kotai_daimyo
-			}
-		}
 		NOT = { has_country_flag = jap_sankin_kotai }
 		has_country_flag = jap_genroku
 		OR = {
 			current_age = age_of_absolutism
 			current_age = age_of_revolutions
 			current_age = age_of_industrialization
+		}
+		any_known_country = {
+			vassal_of = ROOT
+			culture_group = japanese_g
+			NOT = {
+				has_country_modifier = sankin_kotai_daimyo
+			}
 		}
 	}
 	
@@ -2743,17 +2743,17 @@ country_event = {
 		has_reform = daimyo
 		culture_group = japanese_g
 		NOT = {
-			any_known_country = {
-				has_reform = shogunate
-				war_with = ROOT
-			}
-		}
-		NOT = {
 			has_country_modifier = jap_first_sake
 		}
 		has_regency = no
 		is_month = 0
 		NOT = { is_month = 5 }
+		NOT = {
+			any_known_country = {
+				has_reform = shogunate
+				war_with = ROOT
+			}
+		}
 	}
 	
 	mean_time_to_happen = {

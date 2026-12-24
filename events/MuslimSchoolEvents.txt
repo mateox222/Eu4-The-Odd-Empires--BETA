@@ -2181,6 +2181,7 @@ country_event = {
 		has_dlc = "Cradle of Civilization"
 		religion_group = muslim
 		NOT = { religion = shiite }
+		NOT = { has_country_modifier = muslim_playing_court_event_timer }
 		any_owned_province = {
 			is_state = yes
 			is_capital = no
@@ -2195,7 +2196,6 @@ country_event = {
 				}
 			}
 		}
-		NOT = { has_country_modifier = muslim_playing_court_event_timer }
 	}
 	
 	immediate = {

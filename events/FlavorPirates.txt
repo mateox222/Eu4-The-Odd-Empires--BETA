@@ -1040,6 +1040,7 @@ country_event = {
 				privateer_power = { country = ROOT share = 5 }
 			}
 		}
+		has_privateers = yes
 		OR = {
 			any_country = {
 				truce_with = ROOT
@@ -1058,7 +1059,6 @@ country_event = {
 				privateer_power = { country = ROOT share = 25 }
 			}
 		}
-		has_privateers = yes
 	}
 	mean_time_to_happen = {
 		months = 3
@@ -1083,6 +1083,7 @@ country_event = {
 	trigger = {
 		tag = SOO
 		has_dlc = "Golden Century"
+		NOT = { has_reform = pirate_republic_reform }
 		any_country = {
 			OR = {
 				is_incident_happened = incident_wokou
@@ -1090,7 +1091,6 @@ country_event = {
 				has_country_flag = jap_wokou
 			}
 		}
-		NOT = { has_reform = pirate_republic_reform }
 	}
 
 	mean_time_to_happen = {

@@ -198,6 +198,7 @@ country_event = {
 	trigger = {
 		has_dlc = "Leviathan"
 		is_year = 6768
+		NOT = {	has_country_modifier =  "sio_feast" }
 		OR = {
 			908 = { owned_by = ROOT }
 			calc_true_if = {
@@ -208,7 +209,6 @@ country_event = {
 				amount = 3
 			}
 		}
-		NOT = {	has_country_modifier =  "sio_feast" }
 	}
 	
 	mean_time_to_happen = {

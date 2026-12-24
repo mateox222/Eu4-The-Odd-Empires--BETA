@@ -8,12 +8,13 @@ country_event = {
 	picture = SYNTHETICS_eventPicture
 
 	trigger = {
+		exists = SYN
 		NOT = { tag = SYN }
+		NOT = { has_country_flag = discovered_synthetics }
 		any_province = {
 			owned_by = SYN
 			has_discovered = ROOT
 		}
-		NOT = { has_country_flag = discovered_synthetics }
 	}
 
 	mean_time_to_happen = {
